@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love Christian.com - Holy Name Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0d3b2a 0%, #1a5c3a 30%, #8b0000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .cross-fall {
+            position: fixed;
+            top: -50px;
+            color: rgba(212, 175, 55, 0.3);
+            font-size: 1.5em;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 248, 248, 0.98) 100%);
+            border-radius: 20px;
+            padding: 40px 50px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(212, 175, 55, 0.3),
+                inset 0 0 30px rgba(139, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 5px double #8b0000;
+        }
+
+        .container::before {
+            content: "✝";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #8b0000, #a52a2a);
+            color: #d4af37;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 3px solid #d4af37;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: #8b0000;
+        }
+
+        h1 {
+            color: #8b0000;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Garamond', serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::before, h1::after {
+            content: "✝";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+            font-size: 0.8em;
+        }
+
+        h1::before {
+            left: -30px;
+        }
+
+        h1::after {
+            right: -30px;
+        }
+
+        .subtitle {
+            color: #1a5c3a;
+            font-size: 1.3em;
+            font-style: italic;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .scripture {
+            color: #666;
+            font-size: 0.9em;
+            margin: 10px 0;
+            line-height: 1.6;
+            font-style: italic;
+            border-top: 1px solid #d4af37;
+            padding-top: 10px;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        .divider {
+            font-size: 2em;
+            margin: 20px 0;
+            color: #8b0000;
+            letter-spacing: 10px;
+        }
+
+        .input-container {
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-wrapper::before {
+            content: "Name";
+            position: absolute;
+            left: 15px;
+            top: -10px;
+            background: white;
+            padding: 0 10px;
+            color: #8b0000;
+            font-size: 0.9em;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        input {
+            width: 100%;
+            padding: 20px 20px 20px 50px;
+            font-size: 1.2em;
+            border: 2px solid #1a5c3a;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Times New Roman', serif;
+            background: white;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        input:focus {
+            border-color: #8b0000;
+            box-shadow: 
+                0 0 20px rgba(139, 0, 0, 0.2),
+                inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b0000;
+            font-size: 1.3em;
+        }
+
+        button {
+            background: linear-gradient(135deg, #8b0000, #a52a2a);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::after {
+            left: 100%;
+        }
+
+        .result-container {
+            margin-top: 40px;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #1a5c3a, #0d3b2a);
+            border-radius: 15px;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+            border: 2px solid #d4af37;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-container::before {
+            content: "✝";
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background: #d4af37;
+            color: #8b0000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+        }
+
+        .result-container::after {
+            content: "✝";
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            background: #d4af37;
+            color: #8b0000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+        }
+
+        .result-label {
+            color: #d4af37;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .result-name {
+            color: white;
+            font-size: 2.8em;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Garamond', serif;
+            line-height: 1.3;
+            padding: 20px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .verse {
+            color: #f0e68c;
+            font-style: italic;
+            margin-top: 25px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .verse::before, .verse::after {
+            content: '"';
+            color: #d4af37;
+            font-size: 2em;
+            position: absolute;
+        }
+
+        .verse::before {
+            top: 5px;
+            left: 10px;
+        }
+
+        .verse::after {
+            bottom: -15px;
+            right: 10px;
+        }
+
+        .star {
+            color: #d4af37;
+            font-size: 2em;
+            margin: 20px 0;
+            letter-spacing: 10px;
+        }
+
+        .original-name {
+            color: #d4af37;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a5c3a, #0d3b2a);
+            color: #d4af37;
+            font-size: 1.5em;
+            border: 3px solid #8b0000;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #8b0000, #a52a2a);
+            color: white;
+        }
+
+        .music-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0;
+            animation: floatNote 2s ease-out forwards;
+        }
+
+        @keyframes floatNote {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .result-name {
+                font-size: 2em;
+            }
+            
+            button {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="fun.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Button -->
+    <button id="musicToggle" class="music-toggle">🔇</button>
+
+    <div class="container">
+        <div class="header">
+            <div class="divider">✝ ✝ ✝</div>
+            <h1>I Love Christian</h1>
+            <p class="subtitle">Holy Name Conversion Ministry</p>
+            <div class="divider">⛪ 🙏 ⛪</div>
+            <p class="scripture">"Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!" - 2 Corinthians 5:17</p>
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <div class="input-icon">📖</div>
+                <input type="text" id="nameInput" placeholder="Enter your earthly name..." maxlength="30">
+            </div>
+            <button onclick="convertName()">
+                <span style="font-size: 1.2em;">✝</span> Convert My Name <span style="font-size: 1.2em;">✝</span>
+            </button>
+        </div>
+
+        <div class="result-container" id="resultContainer">
+            <div class="star">✞ ✞ ✞</div>
+            <div class="original-name" id="originalName"></div>
+            <div class="result-label">Your Holy Christian Name:</div>
+            <div class="result-name" id="resultName"></div>
+            <div class="verse" id="verse"></div>
+            <div class="star">✞ ✞ ✞</div>
+        </div>
+
+        <div class="footer">
+            <p>"For everyone who calls on the name of the Lord will be saved." - Romans 10:13</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">© I Love Christian Ministry • All Glory to God</p>
+        </div>
+    </div>
+
+    <script>
+        // Create falling crosses
+        for (let i = 0; i < 30; i++) {
+            let cross = document.createElement('div');
+            cross.className = 'cross-fall';
+            cross.innerHTML = '✝';
+            cross.style.left = Math.random() * 100 + '%';
+            cross.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            cross.style.animationDelay = Math.random() * 5 + 's';
+            cross.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.body.appendChild(cross);
+        }
+
+        // Indian name patterns to English Christian names
+        const nameConversions = {
+            'ra': ['Rachel', 'Raphael', 'Raymond', 'Rebecca', 'Ruth'],
+            'ro': ['Robert', 'Rosemary', 'Roland', 'Rose', 'Roger'],
+            'ri': ['Richard', 'Rita', 'Richelle', 'Rick', 'Riley'],
+            'ru': ['Ruth', 'Ruby', 'Rupert', 'Russell', 'Rufus'],
+            'ree': ['Reece', 'Regina', 'Reginald', 'Rebecca', 'Reagan'],
+            
+            'ka': ['Katherine', 'Karen', 'Karl', 'Keith', 'Kayla'],
+            'ki': ['Kevin', 'Kieran', 'Kimberly', 'Kirk', 'Kirsten'],
+            'ku': ['Kurt', 'Kyle', 'Kenneth', 'Kevin', 'Kurtis'],
+            
+            'ar': ['Arthur', 'Arnold', 'Archie', 'Arlene', 'Ariel'],
+            'an': ['Andrew', 'Anthony', 'Anna', 'Anne', 'Annie'],
+            'aj': ['Agnes', 'Agatha', 'Albert', 'Alan', 'Aja'],
+            'am': ['Amanda', 'Ambrose', 'Amelia', 'Amy', 'Amos'],
+            'ab': ['Abraham', 'Abigail', 'Abel', 'Abbey', 'Abner'],
+            'ad': ['Adam', 'Adrian', 'Adelaide', 'Adele', 'Addison'],
+            'ak': ['Alice', 'Albert', 'Alex', 'Alexander', 'Alexandra'],
+            
+            'sa': ['Samuel', 'Sarah', 'Sally', 'Samson', 'Sadie'],
+            'su': ['Susan', 'Susanna', 'Sullivan', 'Summer', 'Susie'],
+            'sh': ['Sharon', 'Shaun', 'Shawn', 'Shelley', 'Sheila'],
+            'si': ['Simon', 'Sylvia', 'Sidney', 'Simone', 'Silas'],
+            'so': ['Solomon', 'Sophia', 'Sophie', 'Sonny', 'Sonia'],
+            
+            'pr': ['Priscilla', 'Preston', 'Prudence', 'Primrose', 'Prescott'],
+            'pa': ['Patrick', 'Patricia', 'Paul', 'Paula', 'Parker'],
+            'pe': ['Peter', 'Penelope', 'Perry', 'Petra', 'Peggy'],
+            'po': ['Polly', 'Porter', 'Paul', 'Portia', 'Poppy'],
+            
+            'vi': ['Victor', 'Victoria', 'Vincent', 'Vivian', 'Violet'],
+            'va': ['Valerie', 'Vanessa', 'Vaughn', 'Valentine', 'Vance'],
+            've': ['Veronica', 'Vera', 'Vernon', 'Verna', 'Vesper'],
+            
+            'ma': ['Matthew', 'Martha', 'Margaret', 'Mark', 'Mary'],
+            'mi': ['Michael', 'Michelle', 'Miranda', 'Miles', 'Micheal'],
+            'mo': ['Moses', 'Monica', 'Morris', 'Morgan', 'Molly'],
+            'mu': ['Muriel', 'Murray', 'Murdock', 'Murphy', 'Mabel'],
+            
+            'na': ['Nathan', 'Natalie', 'Nancy', 'Naomi', 'Nadia'],
+            'ni': ['Nicholas', 'Nicole', 'Nina', 'Nigel', 'Niles'],
+            'ne': ['Neil', 'Nelson', 'Neville', 'Nellie', 'Ned'],
+            
+            'di': ['Diana', 'Diane', 'Dennis', 'Dinah', 'Dillon'],
+            'de': ['Dennis', 'Deborah', 'Derek', 'Denise', 'Delilah'],
+            'da': ['David', 'Daniel', 'Danielle', 'Daisy', 'Daphne'],
+            
+            'ja': ['James', 'Jacob', 'Jane', 'Janet', 'Jasper'],
+            'ji': ['Jill', 'Jim', 'Jimmy', 'Gina', 'Jillian'],
+            'jo': ['John', 'Joseph', 'Josephine', 'Joan', 'Jonathan'],
+            
+            'ha': ['Harry', 'Hannah', 'Harold', 'Harvey', 'Hazel'],
+            'he': ['Henry', 'Helen', 'Herbert', 'Hector', 'Heather'],
+            
+            'la': ['Lawrence', 'Laura', 'Laurence', 'Lance', 'Lydia'],
+            'li': ['Lily', 'Linda', 'Lionel', 'Lisa', 'Lillian'],
+            'lo': ['Louis', 'Louise', 'Lorraine', 'Logan', 'Loretta'],
+            
+            'ga': ['Gabriel', 'Gabriella', 'Gareth', 'Gary', 'Grace'],
+            'gi': ['Gilbert', 'Gillian', 'Gina', 'Giles', 'Gideon'],
+            'go': ['Gordon', 'Grace', 'Geoffrey', 'Gloria', 'Godfrey'],
+            
+            'ba': ['Barbara', 'Barry', 'Basil', 'Beatrice', 'Bartholomew'],
+            'bi': ['Billy', 'Bridget', 'Bill', 'Beverly', 'Bishop'],
+            
+            'ch': ['Charles', 'Charlotte', 'Christopher', 'Christine', 'Christian'],
+            'ta': ['Timothy', 'Tara', 'Tabitha', 'Taylor', 'Thomas'],
+            'te': ['Teresa', 'Theodore', 'Terry', 'Terence', 'Tess']
+        };
+
+        const biblicalNames = [
+            'Abraham', 'Adam', 'Andrew', 'Anna', 'Barnabas', 'Bartholomew',
+            'Benjamin', 'Caleb', 'Cephas', 'Cornelius', 'Daniel', 'David',
+            'Deborah', 'Delilah', 'Dinah', 'Elijah', 'Elisha', 'Elizabeth',
+            'Enoch', 'Esther', 'Eve', 'Ezekiel', 'Gabriel', 'Gideon',
+            'Hannah', 'Isaac', 'Isaiah', 'Jacob', 'James', 'Jedidiah',
+            'Jeremiah', 'Jesse', 'Joanna', 'Job', 'Joel', 'John', 'Jonah',
+            'Jonathan', 'Joseph', 'Joshua', 'Judah', 'Judas', 'Julia',
+            'Lazarus', 'Leah', 'Lydia', 'Mark', 'Martha', 'Mary',
+            'Matthew', 'Michael', 'Moses', 'Naomi', 'Nathan', 'Nathaniel',
+            'Nicodemus', 'Noah', 'Paul', 'Peter', 'Philip', 'Priscilla',
+            'Rachel', 'Rebecca', 'Reuben', 'Rhoda', 'Ruth', 'Samson',
+            'Samuel', 'Sapphira', 'Sarah', 'Silas', 'Simeon', 'Simon',
+            'Solomon', 'Stephen', 'Susanna', 'Tabitha', 'Thaddeus',
+            'Theophilus', 'Thomas', 'Timothy', 'Titus', 'Zacchaeus',
+            'Zacharias', 'Zebedee', 'Zephaniah'
+        ];
+
+        const englishSurnames = [
+            'Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller',
+            'Davis', 'Rodriguez', 'Martinez', 'Anderson', 'Taylor', 'Thomas',
+            'Moore', 'Jackson', 'Martin', 'Lee', 'Thompson', 'White', 'Harris',
+            'Clark', 'Lewis', 'Robinson', 'Walker', 'Hall', 'Allen', 'Young',
+            'King', 'Wright', 'Scott', 'Green', 'Baker', 'Adams', 'Nelson',
+            'Carter', 'Mitchell', 'Roberts', 'Turner', 'Phillips', 'Campbell',
+            'Parker', 'Evans', 'Edwards', 'Collins', 'Stewart', 'Morris',
+            'Rogers', 'Reed', 'Cook', 'Morgan', 'Bell', 'Murphy', 'Bailey',
+            'Cooper', 'Richardson', 'Cox', 'Howard', 'Ward', 'Torres', 'Peterson',
+            'Gray', 'James', 'Watson', 'Brooks', 'Sanders', 'Price', 'Bennett',
+            'Wood', 'Barnes', 'Ross', 'Henderson', 'Coleman', 'Jenkins', 'Perry',
+            'Powell', 'Long', 'Patterson', 'Hughes', 'Flores', 'Washington',
+            'Butler', 'Simmons', 'Foster', 'Gonzales', 'Bryant', 'Alexander',
+            'Griffin', 'Hayes', 'Myers', 'Ford', 'Hamilton', 'Graham', 'Sullivan',
+            'Wallace', 'Woods', 'Cole', 'West', 'Jordan', 'Owens', 'Reynolds'
+        ];
+
+        const verses = [
+            '"Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!" - 2 Corinthians 5:17',
+            '"But to all who did receive him, who believed in his name, he gave the right to become children of God." - John 1:12',
+            '"And whatever you do, in word or deed, do everything in the name of the Lord Jesus." - Colossians 3:17',
+            '"For everyone who calls on the name of the Lord will be saved." - Romans 10:13',
+            '"A good name is to be chosen rather than great riches." - Proverbs 22:1',
+            '"I have called you by name; you are mine." - Isaiah 43:1',
+            '"Your name will no longer be Jacob, but Israel, because you have struggled with God and with humans and have overcome." - Genesis 32:28',
+            '"She will give birth to a son, and you are to give him the name Jesus, because he will save his people from their sins." - Matthew 1:21',
+            '"And you will be given a new name by the Lord\'s own mouth." - Isaiah 62:2',
+            '"Whoever believes in him is not condemned." - John 3:18'
+        ];
+
+        // Music Control Variables
+        const music = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+        let musicStarted = false;
+
+        // Function to start music
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicStarted = true;
+                    musicToggle.textContent = '🔊';
+                    musicToggle.style.background = 'linear-gradient(135deg, #8b0000, #a52a2a)';
+                    musicToggle.style.color = 'white';
+                    
+                    // Add floating music notes effect
+                    createMusicNotes();
+                    
+                }).catch(error => {
+                    console.log('Audio play error:', error);
+                    // Show error on button
+                    musicToggle.textContent = '❌';
+                    setTimeout(() => {
+                        musicToggle.textContent = '🔇';
+                    }, 1000);
+                });
+            } else if (!isPlaying) {
+                // Resume if paused
+                music.play();
+                isPlaying = true;
+                musicToggle.textContent = '🔊';
+            }
+        }
+
+        // Create floating music notes
+        function createMusicNotes() {
+            const notes = ['♪', '♫', '♬', '🎵', '🎶'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const note = document.createElement('div');
+                    note.className = 'music-note';
+                    note.textContent = notes[Math.floor(Math.random() * notes.length)];
+                    note.style.left = (Math.random() * 100) + '%';
+                    note.style.top = (Math.random() * 100) + '%';
+                    document.body.appendChild(note);
+                    
+                    // Remove note after animation
+                    setTimeout(() => {
+                        if (note.parentNode) {
+                            note.parentNode.removeChild(note);
+                        }
+                    }, 2000);
+                }, i * 400);
+            }
+        }
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash);
+        }
+
+        function findBestMatch(name) {
+            const lowerName = name.toLowerCase();
+            
+            // Try to match first 2-3 characters
+            for (let len = 3; len >= 2; len--) {
+                const prefix = lowerName.substring(0, len);
+                if (nameConversions[prefix]) {
+                    return nameConversions[prefix];
+                }
+            }
+            
+            // If no match, use biblical names
+            return biblicalNames;
+        }
+
+        // Main conversion function
+        function convertName() {
+            // Start music when convert button is clicked
+            startMusic();
+            
+            const input = document.getElementById('nameInput').value.trim();
+            
+            if (!input) {
+                alert('Please enter your name to receive your holy Christian name! 🙏');
+                return;
+            }
+
+            const hash = hashString(input.toLowerCase());
+            const matchedNames = findBestMatch(input);
+            const firstName = matchedNames[hash % matchedNames.length];
+            
+            // Generate surname based on a different hash calculation
+            const surnameHash = hashString(input.toLowerCase() + 'surname');
+            const surname = englishSurnames[surnameHash % englishSurnames.length];
+            
+            const fullName = `${firstName} ${surname}`;
+            const verse = verses[hash % verses.length];
+            
+            document.getElementById('originalName').textContent = `"${input}"`;
+            document.getElementById('resultName').textContent = fullName;
+            document.getElementById('verse').textContent = verse;
+            
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.classList.remove('show');
+            setTimeout(() => {
+                resultContainer.classList.add('show');
+                // Scroll to result
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+            
+            // Add celebration effect
+            addCelebration();
+        }
+
+        // Add celebration effect
+        function addCelebration() {
+            const celebrations = ['✨', '🎉', '🙏', '✝', '⭐', '🕊️'];
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const celebration = document.createElement('div');
+                    celebration.textContent = celebrations[Math.floor(Math.random() * celebrations.length)];
+                    celebration.style.position = 'fixed';
+                    celebration.style.fontSize = '2em';
+                    celebration.style.left = Math.random() * 100 + '%';
+                    celebration.style.top = Math.random() * 100 + '%';
+                    celebration.style.opacity = '0';
+                    celebration.style.animation = 'floatNote 1.5s ease-out forwards';
+                    document.body.appendChild(celebration);
+                    
+                    setTimeout(() => {
+                        if (celebration.parentNode) {
+                            celebration.parentNode.removeChild(celebration);
+                        }
+                    }, 1500);
+                }, i * 150);
+            }
+        }
+
+        // Enter key support for input
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                convertName();
+            }
+        });
+
+        // Toggle music on button click
+        musicToggle.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent triggering other events
+            
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+                musicToggle.textContent = '🔇';
+                musicToggle.style.background = 'linear-gradient(135deg, #1a5c3a, #0d3b2a)';
+                musicToggle.style.color = '#d4af37';
+            } else {
+                startMusic();
+            }
+        });
+
+        // Set initial volume
+        music.volume = 0.7;
+
+        // Try to prepare the audio on page load
+        window.onload = function() {
+            // Focus on input field
+            document.getElementById('nameInput').focus();
+            
+            // Try to preload the audio
+            try {
+                music.load();
+                music.pause();
+            } catch (e) {
+                console.log('Audio preload error:', e);
+            }
+            
+            // Make sure music toggle button is visible
+            musicToggle.style.display = 'flex';
+        };
+    </script>
+</body>
+</html>
